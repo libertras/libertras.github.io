@@ -19,8 +19,10 @@ interface Props {
 
 const { theme = 'preferred_color_scheme' } = Astro.props;
 
-// TODO: Replace these with your actual Giscus configuration
-// Get these values from https://giscus.app/ after setting up your repo
+// Custom theme URL - served from our site for consistent styling
+const customThemeUrl = 'https://libertras.github.io/giscus-theme.css';
+
+// Giscus configuration with custom theme
 const giscusConfig = {
 	repo: 'libertras/libertras.github.io',
 	repoId: 'R_kgDOQvtFLg',
@@ -30,7 +32,7 @@ const giscusConfig = {
 	reactionsEnabled: '1',
 	emitMetadata: '0',
 	inputPosition: 'top',
-	theme: theme,
+	theme: customThemeUrl, // Use our custom theme
 	lang: 'en',
 	loading: 'lazy',
 };

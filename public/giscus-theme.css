@@ -1,0 +1,345 @@
+/*
+  Libertras Custom Giscus Theme
+  Matches the BEM design system with muted, professional aesthetics
+*/
+
+/* Main container */
+main {
+  --color-canvas-default: #ffffff;
+  --color-canvas-subtle: #f8f9fb;
+  --color-border-default: #e5e9f0;
+  --color-border-muted: #eef1f6;
+  --color-neutral-muted: rgba(229, 233, 240, 0.4);
+  --color-accent-fg: #4361ee;
+  --color-accent-emphasis: #4361ee;
+  --color-accent-muted: rgba(67, 97, 238, 0.1);
+  --color-accent-subtle: #eef1fd;
+  --color-fg-default: #0f1219;
+  --color-fg-muted: #607399;
+  --color-fg-subtle: #8a9ab8;
+  --color-btn-text: #ffffff;
+  --color-btn-bg: #4361ee;
+  --color-btn-border: #4361ee;
+  --color-btn-hover-bg: #3a56d4;
+  --color-btn-hover-border: #3a56d4;
+  --color-btn-active-bg: #3249b8;
+  --color-danger-fg: #c96a6a;
+  --color-success-fg: #4a9d7c;
+  --color-scale-gray-1: #f8f9fb;
+  --color-scale-gray-2: #eef1f6;
+  --color-scale-gray-3: #e5e9f0;
+  --color-scale-gray-5: #8a9ab8;
+  --color-scale-gray-6: #607399;
+  --color-scale-gray-7: #3d485e;
+  --color-scale-blue-1: #eef1fd;
+  
+  color: var(--color-fg-default);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Card styling */
+.gsc-main {
+  gap: 1rem;
+}
+
+.gsc-comments {
+  gap: 1rem;
+}
+
+.gsc-comment-box {
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(15, 18, 25, 0.06), 0 1px 3px rgba(15, 18, 25, 0.04) !important;
+  background: var(--color-canvas-default) !important;
+}
+
+.gsc-comment-box:focus-within {
+  border-color: var(--color-accent-fg) !important;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1) !important;
+}
+
+/* Header */
+.gsc-header {
+  padding-bottom: 0.75rem;
+}
+
+.gsc-left-header {
+  gap: 0.5rem;
+}
+
+.gsc-comments-count {
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+}
+
+/* Reactions */
+.gsc-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  gap: 0.5rem;
+}
+
+.gsc-reactions-button {
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: 8px !important;
+  background: var(--color-canvas-default) !important;
+  padding: 0.375rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  transition: all 150ms ease !important;
+}
+
+.gsc-reactions-button:hover {
+  background: var(--color-canvas-subtle) !important;
+  border-color: var(--color-accent-fg) !important;
+}
+
+.gsc-reactions-button.has-reacted {
+  background: var(--color-accent-subtle) !important;
+  border-color: var(--color-accent-fg) !important;
+  color: var(--color-accent-fg) !important;
+}
+
+/* Social reactions popup */
+.gsc-social-reaction-summary-item {
+  border-radius: 8px !important;
+  border: 1px solid var(--color-border-default) !important;
+  background: var(--color-canvas-default) !important;
+}
+
+.gsc-social-reaction-summary-item:hover {
+  background: var(--color-canvas-subtle) !important;
+}
+
+/* Comment styling */
+.gsc-comment {
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border-default) !important;
+  background: var(--color-canvas-default) !important;
+  box-shadow: 0 1px 3px rgba(15, 18, 25, 0.04), 0 1px 2px rgba(15, 18, 25, 0.02) !important;
+}
+
+.gsc-comment:hover {
+  box-shadow: 0 4px 8px rgba(15, 18, 25, 0.06), 0 2px 4px rgba(15, 18, 25, 0.04) !important;
+}
+
+.gsc-comment-header {
+  padding: 1rem 1rem 0 !important;
+}
+
+.gsc-comment-author {
+  gap: 0.5rem !important;
+}
+
+.gsc-comment-author-avatar img {
+  border-radius: 50% !important;
+}
+
+.gsc-comment-content {
+  padding: 0 1rem 1rem !important;
+}
+
+.gsc-comment-content p {
+  line-height: 1.6;
+  color: var(--color-fg-default);
+}
+
+/* Reply box */
+.gsc-reply-box {
+  border-top: 1px solid var(--color-border-muted) !important;
+  margin-top: 0.5rem !important;
+  padding-top: 0.75rem !important;
+}
+
+/* Textarea styling */
+.gsc-comment-box-textarea {
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: 8px !important;
+  background: var(--color-canvas-default) !important;
+  font-family: inherit !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  padding: 0.75rem !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+.gsc-comment-box-textarea:focus {
+  border-color: var(--color-accent-fg) !important;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1) !important;
+  outline: none !important;
+}
+
+.gsc-comment-box-textarea::placeholder {
+  color: var(--color-fg-subtle) !important;
+}
+
+/* Buttons */
+.gsc-comment-box-buttons {
+  gap: 0.5rem !important;
+}
+
+.gsc-comment-box-button,
+button[type="submit"] {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  padding: 0.5rem 1rem !important;
+  transition: all 150ms ease !important;
+}
+
+/* Primary button */
+.gsc-comment-box-button-primary,
+button[type="submit"]:not(.gsc-comment-box-button-secondary) {
+  background: var(--color-btn-bg) !important;
+  border: 1px solid var(--color-btn-border) !important;
+  color: var(--color-btn-text) !important;
+}
+
+.gsc-comment-box-button-primary:hover,
+button[type="submit"]:not(.gsc-comment-box-button-secondary):hover {
+  background: var(--color-btn-hover-bg) !important;
+  border-color: var(--color-btn-hover-border) !important;
+}
+
+/* Secondary/Preview button */
+.gsc-comment-box-button-secondary {
+  background: var(--color-canvas-default) !important;
+  border: 1px solid var(--color-border-default) !important;
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-box-button-secondary:hover {
+  background: var(--color-canvas-subtle) !important;
+  border-color: var(--color-accent-fg) !important;
+}
+
+/* Tab buttons (Write/Preview) */
+.gsc-comment-box-tabs {
+  border-bottom: 1px solid var(--color-border-muted) !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.gsc-comment-box-tab {
+  border-radius: 8px 8px 0 0 !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  color: var(--color-fg-muted) !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.gsc-comment-box-tab:hover {
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-box-tab[aria-selected="true"],
+.gsc-comment-box-tab.selected {
+  color: var(--color-accent-fg) !important;
+  border-bottom: 2px solid var(--color-accent-fg) !important;
+  background: transparent !important;
+}
+
+/* Login button */
+.gsc-login-button {
+  background: var(--color-btn-bg) !important;
+  border: 1px solid var(--color-btn-border) !important;
+  border-radius: 8px !important;
+  color: var(--color-btn-text) !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  gap: 0.5rem !important;
+}
+
+.gsc-login-button:hover {
+  background: var(--color-btn-hover-bg) !important;
+}
+
+/* Loading spinner */
+.gsc-loading {
+  padding: 2rem;
+}
+
+.gsc-loading-dots {
+  color: var(--color-accent-fg);
+}
+
+/* Timeline connector */
+.gsc-timeline {
+  background: var(--color-border-muted) !important;
+}
+
+/* Links */
+.gsc-comment a {
+  color: var(--color-accent-fg) !important;
+  text-decoration: none !important;
+}
+
+.gsc-comment a:hover {
+  text-decoration: underline !important;
+}
+
+/* Footer link */
+.gsc-footer {
+  padding-top: 1rem !important;
+  border-top: 1px solid var(--color-border-muted) !important;
+}
+
+/* Hide the "Powered by Giscus" if desired (uncomment) */
+/* .gsc-footer { display: none !important; } */
+
+/* Direct comment area styling */
+.gsc-comment-box-main {
+  border-radius: 12px !important;
+}
+
+/* Avatar */
+.gsc-comment-author-avatar {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.gsc-comment-author-avatar img {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* Markdown preview */
+.gsc-comment-box-preview {
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: 8px !important;
+  background: var(--color-canvas-subtle) !important;
+  padding: 0.75rem !important;
+}
+
+/* Empty state */
+.gsc-empty {
+  color: var(--color-fg-muted) !important;
+  padding: 2rem !important;
+  text-align: center !important;
+}
+
+/* Code blocks in comments */
+.gsc-comment-content pre {
+  background: var(--color-canvas-subtle) !important;
+  border: 1px solid var(--color-border-muted) !important;
+  border-radius: 8px !important;
+  padding: 1rem !important;
+  overflow-x: auto !important;
+}
+
+.gsc-comment-content code {
+  background: var(--color-canvas-subtle) !important;
+  border-radius: 4px !important;
+  padding: 0.125rem 0.375rem !important;
+  font-size: 0.875em !important;
+}
+
+/* Blockquotes in comments */
+.gsc-comment-content blockquote {
+  border-left: 3px solid var(--color-accent-fg) !important;
+  padding-left: 1rem !important;
+  margin-left: 0 !important;
+  color: var(--color-fg-muted) !important;
+  font-style: italic !important;
+}
