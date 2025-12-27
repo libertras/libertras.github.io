@@ -1,0 +1,67 @@
+---
+/**
+ * ScrollReveal Component
+ * 
+ * Add this component to any page to enable scroll-triggered animations.
+ * Elements with class "reveal" will fade in when they enter the viewport.
+ * Wrap children in a "reveal-stagger" container to stagger their entrance.
+ * 
+ * Usage:
+ *   <ScrollReveal />  (place before closing </body>)
+ *   <div class="reveal">I fade in on scroll</div>
+ *   <div class="reveal-stagger">
+ *     <div class="reveal">First</div>
+ *     <div class="reveal">Second</div>
+ *   </div>
+ */
+---
+
+<script>
+	// Scroll Reveal Observer
+	const initScrollReveal = () => {
+		const reveals = document.querySelectorAll('.reveal, .reveal-scale');
+		
+		if (!reveals.length) return;
+		
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						// Unobserve after revealing (one-time animation)
+						observer.unobserve(entry.target);
+					}
+				});
+			},
+			{
+				threshold: 0.1, // Trigger when 10% visible
+				rootMargin: '50px 0px -20px 0px' // More generous top margin to catch above-fold elements
+			}
+		);
+		
+		reveals.forEach((el) => observer.observe(el));
+		
+		// Immediately reveal elements already in viewport (above the fold)
+		// Use a small delay to ensure layout is complete
+		requestAnimationFrame(() => {
+			reveals.forEach((el) => {
+				const rect = el.getBoundingClientRect();
+				const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+				if (inViewport) {
+					el.classList.add('is-visible');
+					observer.unobserve(el);
+				}
+			});
+		});
+	};
+	
+	// Run on initial load after DOM is ready
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initScrollReveal);
+	} else {
+		initScrollReveal();
+	}
+	
+	// Re-run on Astro page transitions (View Transitions API)
+	document.addEventListener('astro:page-load', initScrollReveal);
+</script>

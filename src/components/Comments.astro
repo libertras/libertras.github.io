@@ -1,0 +1,99 @@
+---
+/**
+ * Giscus Comments Component
+ * 
+ * Uses GitHub Discussions for comments - free, open source, no tracking.
+ * 
+ * Setup instructions:
+ * 1. Go to https://giscus.app/
+ * 2. Enter your repo (e.g., libertras/libertras.github.io)
+ * 3. Enable Discussions in your repo settings
+ * 4. Choose "Discussion title contains page pathname"
+ * 5. Copy the repo, repoId, category, and categoryId values below
+ */
+
+interface Props {
+	// Optional: override the default theme
+	theme?: 'light' | 'dark' | 'preferred_color_scheme';
+}
+
+const { theme = 'preferred_color_scheme' } = Astro.props;
+
+// TODO: Replace these with your actual Giscus configuration
+// Get these values from https://giscus.app/ after setting up your repo
+const giscusConfig = {
+	repo: 'libertras/libertras.github.io',
+	repoId: '', // Fill in after setup
+	category: 'Blog Comments',
+	categoryId: '', // Fill in after setup
+	mapping: 'pathname',
+	reactionsEnabled: '1',
+	emitMetadata: '0',
+	inputPosition: 'top',
+	theme: theme,
+	lang: 'en',
+	loading: 'lazy',
+};
+---
+
+{giscusConfig.repoId ? (
+	<div class="comments">
+		<h2 class="comments__title">Comments</h2>
+		<script
+			src="https://giscus.app/client.js"
+			data-repo={giscusConfig.repo}
+			data-repo-id={giscusConfig.repoId}
+			data-category={giscusConfig.category}
+			data-category-id={giscusConfig.categoryId}
+			data-mapping={giscusConfig.mapping}
+			data-strict="0"
+			data-reactions-enabled={giscusConfig.reactionsEnabled}
+			data-emit-metadata={giscusConfig.emitMetadata}
+			data-input-position={giscusConfig.inputPosition}
+			data-theme={giscusConfig.theme}
+			data-lang={giscusConfig.lang}
+			data-loading={giscusConfig.loading}
+			crossorigin="anonymous"
+			async
+		></script>
+	</div>
+) : (
+	<div class="comments comments--setup">
+		<h2 class="comments__title">Comments</h2>
+		<p class="comments__placeholder">
+			Comments will be enabled once Giscus is configured.
+			<br />
+			<a href="https://giscus.app/" target="_blank" rel="noopener">Set up Giscus →</a>
+		</p>
+	</div>
+)}
+
+<style>
+	.comments {
+		margin-top: var(--space-2xl);
+		padding-top: var(--space-xl);
+		border-top: 1px solid rgba(var(--gray-light), 0.5);
+	}
+	
+	.comments__title {
+		font-size: 1.5rem;
+		margin-bottom: var(--space-lg);
+		color: rgb(var(--gray-dark));
+	}
+	
+	.comments--setup {
+		text-align: center;
+		padding: var(--space-xl);
+		background: rgba(var(--gray-light), 0.2);
+		border-radius: var(--radius-lg);
+	}
+	
+	.comments__placeholder {
+		color: rgb(var(--gray));
+		font-size: 0.95rem;
+	}
+	
+	.comments__placeholder a {
+		color: var(--color-primary);
+	}
+</style>

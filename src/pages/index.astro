@@ -1,0 +1,319 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+
+const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
+	.sort((a, b) => {
+		// Pinned posts first
+		if (a.data.pinned && !b.data.pinned) return -1;
+		if (!a.data.pinned && b.data.pinned) return 1;
+		// Then by date (newest first)
+		return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+	})
+	.slice(0, 3);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 1100px;
+				max-width: calc(100% - 2rem);
+				margin: 0 auto;
+				padding: var(--space-xl) var(--space-md);
+			}
+			
+			/* Hero Section */
+			.hero {
+				text-align: center;
+				padding: var(--space-2xl) 0;
+				margin-bottom: var(--space-2xl);
+			}
+			
+			.hero__title {
+				font-size: clamp(2.5rem, 5vw, 3.5rem);
+				margin-bottom: var(--space-sm);
+				line-height: 1.1;
+				background: var(--gradient-dark);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				background-clip: text;
+			}
+			
+			.hero__tagline {
+				font-size: 1.5rem;
+				color: rgb(var(--gray));
+				margin-bottom: var(--space-md);
+			}
+			
+			.hero__description {
+				font-size: 1.125rem;
+				color: rgb(var(--gray-dark));
+				max-width: 600px;
+				margin: 0 auto var(--space-xl) auto;
+				line-height: 1.6;
+			}
+			
+			.hero__cta {
+				display: inline-flex;
+				gap: var(--space-md);
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+			
+			/* Principles Grid */
+			.principles {
+				margin-bottom: var(--space-2xl);
+			}
+			
+			.principles__grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: var(--space-lg);
+			}
+			
+			.principle {
+				padding: var(--space-lg);
+				background: rgb(var(--white));
+				border: 1px solid rgba(var(--gray-light), 0.8);
+				border-radius: var(--radius-lg);
+				box-shadow: var(--shadow-card);
+				transition: all var(--transition-base);
+				position: relative;
+				overflow: hidden;
+			}
+			
+			.principle::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 3px;
+				background: var(--gradient-primary);
+				opacity: 0;
+				transition: opacity var(--transition-base);
+			}
+			
+			.principle:hover {
+				border-color: rgba(var(--gray-light), 0.5);
+				box-shadow: var(--shadow-card-hover);
+				transform: translateY(-4px);
+			}
+			
+			.principle:hover::before {
+				opacity: 1;
+			}
+			
+			/* Subtle accent colors for each principle - refined palette */
+			.principle--free::before { background: linear-gradient(135deg, var(--color-accent-sage) 0%, var(--color-success) 100%); }
+			.principle--free:hover { border-color: rgba(74, 157, 124, 0.3); }
+			
+			.principle--everywhere::before { background: linear-gradient(135deg, var(--color-accent-teal) 0%, var(--color-info) 100%); }
+			.principle--everywhere:hover { border-color: rgba(91, 143, 201, 0.3); }
+			
+			.principle--local::before { background: linear-gradient(135deg, var(--color-accent-copper) 0%, var(--color-warning) 100%); }
+			.principle--local:hover { border-color: rgba(201, 154, 74, 0.3); }
+			
+			.principle--privacy::before { background: linear-gradient(135deg, var(--color-accent-slate) 0%, var(--color-accent-indigo) 100%); }
+			.principle--privacy:hover { border-color: rgba(100, 116, 139, 0.3); }
+			
+			.principle--sellout::before { background: linear-gradient(135deg, var(--color-accent-mauve) 0%, var(--color-accent-indigo) 100%); }
+			.principle--sellout:hover { border-color: rgba(157, 122, 157, 0.3); }
+			
+			.principle--community::before { background: var(--gradient-primary); }
+			.principle--community:hover { border-color: rgba(67, 97, 238, 0.3); }
+			
+			.principle__icon {
+				font-size: 2rem;
+				margin-bottom: var(--space-sm);
+				display: block;
+			}
+			
+			.principle__title {
+				margin: 0 0 var(--space-sm) 0;
+				font-size: 1.125rem;
+				color: rgb(var(--gray-dark));
+			}
+			
+			.principle__description {
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.95rem;
+				line-height: 1.5;
+			}
+			
+			/* Recent Posts Section */
+			.recent-posts {
+				margin-bottom: var(--space-2xl);
+			}
+			
+			.recent-posts__header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-bottom: var(--space-lg);
+			}
+			
+			.recent-posts__title {
+				font-size: 1.75rem;
+				margin: 0;
+				color: rgb(var(--gray-dark));
+			}
+			
+			.recent-posts__list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: var(--space-md);
+			}
+			
+			.post-card {
+				display: block;
+				padding: var(--space-lg);
+				background: rgb(var(--white));
+				border: 1px solid rgba(var(--gray-light), 0.8);
+				border-radius: var(--radius-lg);
+				box-shadow: var(--shadow-card);
+				text-decoration: none;
+				transition: all var(--transition-base);
+			}
+			
+			.post-card:hover {
+				border-color: rgba(var(--gray-light), 0.5);
+				box-shadow: var(--shadow-card-hover);
+				transform: translateX(8px);
+			}
+			
+			.post-card__title {
+				margin: 0 0 var(--space-xs) 0;
+				font-size: 1.25rem;
+				color: rgb(var(--gray-dark));
+				transition: color var(--transition-fast);
+			}
+			
+			.post-card:hover .post-card__title {
+				color: var(--color-primary);
+			}
+			
+			.post-card__date {
+				font-size: 0.875rem;
+				color: rgb(var(--gray));
+				margin-bottom: var(--space-sm);
+			}
+			
+			.post-card__description {
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.95rem;
+				line-height: 1.5;
+			}
+			
+			.view-all {
+				text-align: center;
+				margin-top: var(--space-xl);
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				.hero__title {
+					font-size: 2rem;
+				}
+				.hero__tagline {
+					font-size: 1.25rem;
+				}
+				.principles__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body class="page-enter">
+		<Header />
+		<main>
+			<section class="hero">
+				<h1 class="hero__title hero-enter">Libertras</h1>
+				<p class="hero__tagline hero-enter-delayed">Software for the People, by the People</p>
+				<p class="hero__description hero-enter-delayed-2">
+					Truly free, cross-platform, local-first software.<br/>
+					No ads. No tracking. No paywalls. <strong>Ever.</strong>
+				</p>
+				<div class="hero__cta hero-enter-delayed-2">
+					<a href="/blog/manifesto/" class="btn btn--primary btn--lg">Read the Manifesto</a>
+					<a href="/about/" class="btn btn--secondary btn--lg">Learn More</a>
+				</div>
+			</section>
+
+			<section class="principles reveal">
+				<div class="section__header">
+					<h2 class="section__title">Our Principles</h2>
+				</div>
+				<div class="principles__grid reveal-stagger">
+					<article class="principle principle--free reveal">
+						<span class="principle__icon">🆓</span>
+						<h3 class="principle__title">Truly Free</h3>
+						<p class="principle__description">MIT/OSS licensed. No freemium traps. No "free trial." Free forever.</p>
+					</article>
+					<article class="principle principle--everywhere reveal">
+						<span class="principle__icon">🌍</span>
+						<h3 class="principle__title">Runs Everywhere</h3>
+						<p class="principle__description">Windows, macOS, Linux, Android, iOS, Web. No one left behind.</p>
+					</article>
+					<article class="principle principle--local reveal">
+						<span class="principle__icon">📱</span>
+						<h3 class="principle__title">Local-First</h3>
+						<p class="principle__description">Your data on your device. Cloud sync optional, never required.</p>
+					</article>
+					<article class="principle principle--privacy reveal">
+						<span class="principle__icon">🔒</span>
+						<h3 class="principle__title">No Tracking</h3>
+						<p class="principle__description">No analytics. No telemetry. No "anonymous usage data." No exceptions.</p>
+					</article>
+					<article class="principle principle--sellout reveal">
+						<span class="principle__icon">🤝</span>
+						<h3 class="principle__title">Never Sells Out</h3>
+						<p class="principle__description">No VC. No acquisition. No exit strategy. Building a commons, not a company.</p>
+					</article>
+					<article class="principle principle--community reveal">
+						<span class="principle__icon">👥</span>
+						<h3 class="principle__title">Community-Governed</h3>
+						<p class="principle__description">Open decisions, transparent governance, evolution by consensus.</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="recent-posts reveal">
+				<div class="recent-posts__header">
+					<h2 class="recent-posts__title">📝 Recent Posts</h2>
+					<a href="/blog/" class="btn btn--ghost">View All →</a>
+				</div>
+				<ul class="recent-posts__list reveal-stagger">
+					{recentPosts.map((post) => (
+						<li class="reveal">
+							<a href={`/blog/${post.id}/`} class="post-card">
+								<h3 class="post-card__title">{post.data.title}</h3>
+								<p class="post-card__date"><FormattedDate date={post.data.pubDate} /></p>
+								{post.data.description && (
+									<p class="post-card__description">{post.data.description}</p>
+								)}
+							</a>
+						</li>
+					))}
+				</ul>
+				<div class="view-all">
+					<a href="/blog/" class="btn btn--secondary">View All Posts →</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+		<ScrollReveal />
+	</body>
+</html>
